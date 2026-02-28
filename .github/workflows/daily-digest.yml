@@ -1,0 +1,28 @@
+# Run r/Kosovo Daily Digest every day and post to Discord.
+# Add repository secret: DISCORD_WEBHOOK_URL (your Discord webhook URL).
+name: r/Kosovo Daily Digest
+
+on:
+  schedule:
+    # Run at 12:00 UTC every day (adjust to your preferred time)
+    - cron: "0 12 * * *"
+  workflow_dispatch: # Allow manual "Run workflow" from Actions tab
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run digest and post to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python main.py
